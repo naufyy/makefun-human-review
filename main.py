@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Put the human's one-line review of being human in /output/entry.txt.
+"""A one-line review of being human, written to /output/entry.txt.
 
-A sneeze, an emergency stop, and a faceplant in the yogurt aisle.
+A sneeze slams the emergency brakes without any warning, and the
+reviewer faceplants straight into the yogurt aisle. Three stars.
 """
-from pathlib import Path
+import os
 
-DEST = Path("/output/entry.txt")
+OUT_PATH = "/output/entry.txt"
 # Three stars, not one: the sneeze did the braking, not the driver.
-TEXT = "Sneeze slams on the emergency brakes without warning and I faceplanted into the yogurt aisle — three stars."
+REVIEW = "Sneeze slams on the emergency brakes without warning and I faceplanted into the yogurt aisle — three stars."
 
 
-def write_review():
-    DEST.parent.mkdir(parents=True, exist_ok=True)
-    DEST.write_text(TEXT, encoding="utf-8")
+def main(path=OUT_PATH):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(REVIEW)
 
 
 if __name__ == "__main__":
-    write_review()
+    main()
